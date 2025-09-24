@@ -1,0 +1,250 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Conference Deadlines</title>
+  <style>
+    :root {
+      --bg: #0b0f14;
+      --panel: #111723;
+      --text: #e6edf3;
+      --muted: #9fb1c1;
+      --border: #1f2a37;
+      --accent: #3b82f6;
+      --row: #0f1722;
+      --btn-bg: #1f2937;
+      --btn-hover: #243042;
+      --btn-text: var(--text);
+    }
+    [data-theme="light"] {
+      --bg: #f8fafc;
+      --panel: #ffffff;
+      --text: #0b1220;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --accent: #2563eb;
+      --row: #f1f5f9;
+      --btn-bg: #e2e8f0;
+      --btn-hover: #cbd5e1;
+      --btn-text: #0b1220;
+    }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font: 14px/1.5 -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, Apple Color Emoji, Segoe UI Emoji;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 32px auto;
+      padding: 0 16px;
+    }
+    h1 {
+      font-size: 22px;
+      margin: 0 0 16px 0;
+    }
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 1px 2px rgba(0,0,0,.2);
+    }
+    .toolbar {
+      display: flex;
+      gap: 8px;
+      padding: 12px;
+      border-bottom: 1px solid var(--border);
+      background: var(--panel);
+    }
+    .btn {
+      background: var(--btn-bg);
+      border: 1px solid var(--border);
+      color: var(--btn-text);
+      padding: 6px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn:hover {
+      background: var(--btn-hover);
+      text-decoration: none;
+    }
+    .table-wrap {
+      overflow: auto;
+      max-height: 70vh;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 800px;
+    }
+    thead th {
+      position: sticky;
+      top: 0;
+      background: var(--panel);
+      z-index: 1;
+      text-align: left;
+      padding: 12px;
+      border-bottom: 1px solid var(--border);
+      font-weight: 600;
+      color: var(--muted);
+    }
+    tbody td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    tbody tr:nth-child(odd) td {
+      background: var(--row);
+    }
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    .meta {
+      color: var(--muted);
+      font-size: 12px;
+      padding: 10px 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+  </style>
+  <meta name="robots" content="noindex" />
+  <meta name="color-scheme" content="dark light" />
+  <link rel="icon" href="data:," />
+</head>
+<body>
+  <div class="container">
+    <h1>Conference Deadlines</h1>
+    <div class="panel">
+      <div class="toolbar">
+        <button class="btn" id="sortName">Sort by Name</button>
+        <button class="btn" id="sortDeadline">Sort by Deadline (Upcoming First)</button>
+        <button class="btn" id="toggleTheme">Toggle Theme</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>name</th><th>acronym</th><th>year</th><th>homepage_url</th><th>Date</th><th>location</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>ACM/IFIP/USENIX International Middleware Conference</td><td>Middleware</td><td>2025</td><td><a href="https://middleware-conf.github.io/2025/" target="_blank" rel="noopener noreferrer">https://middleware-conf.github.io/2025/</a></td><td>2025-06-06T23:59:00-12:00</td><td>Vanderbilt University, Nashville, TN, USA</td></tr><tr><td>IEEE International Symposium on Cluster, Cloud, and Internet Computing</td><td>CCGRID</td><td>2025</td><td><a href="https://ccgrid2026.cdms.westernsydney.edu.au/" target="_blank" rel="noopener noreferrer">https://ccgrid2026.cdms.westernsydney.edu.au/</a></td><td>2025-12-15T23:59:00-12:00</td><td>Sydney, Australia</td></tr><tr><td>Architectural Support for Programming Languages and Operating Systems</td><td>ASPLOS</td><td>2025</td><td><a href="https://www.asplos-conference.org/asplos2026/" target="_blank" rel="noopener noreferrer">https://www.asplos-conference.org/asplos2026/</a></td><td>2025-08-20T23:59:00-12:00</td><td>Pittsburgh, USA</td></tr><tr><td>International Symposium on High Performance Computer Architecture</td><td>HPCA</td><td>2025</td><td><a href="https://hpca-conf.org/2025/" target="_blank" rel="noopener noreferrer">https://hpca-conf.org/2025/</a></td><td>2024-08-02T23:59:00-12:00</td><td>Las Vegas, NV, USA</td></tr><tr><td>IEEE International Conference on Computer Communications</td><td>INFOCOM</td><td>2025</td><td><a href="https://infocom2026.ieee-infocom.org/" target="_blank" rel="noopener noreferrer">https://infocom2026.ieee-infocom.org/</a></td><td>2025-07-31T23:59:00-12:00</td><td>Tokyo, Japan</td></tr><tr><td>Information Processing in Sensor Networks</td><td>IPSN</td><td>2025</td><td><a href="https://sensys.acm.org/2026/index.html" target="_blank" rel="noopener noreferrer">https://sensys.acm.org/2026/index.html</a></td><td>2025-11-13T23:59-12:00</td><td>Saint-Malo, France</td></tr><tr><td>ACM International Symposium on Computer Architecture</td><td>ISCA</td><td>2025</td><td><a href="https://www.iscaconf.org/isca2026/index.php" target="_blank" rel="noopener noreferrer">https://www.iscaconf.org/isca2026/index.php</a></td><td>2025-11-17T23:59:00-12:00</td><td>Raleigh, USA</td></tr><tr><td>ACM International Conference on Mobile Computing and Networking</td><td>MOBICOM</td><td>2025</td><td><a href="https://www.sigmobile.org/mobicom/2025/" target="_blank" rel="noopener noreferrer">https://www.sigmobile.org/mobicom/2025/</a></td><td>2025-03-18T23:59:00-12:00</td><td>Hong Kong, China</td></tr><tr><td>Usenix Symposium on Operating Systems Design and Implementation</td><td>OSDI</td><td>2025</td><td><a href="https://www.usenix.org/conference/osdi26" target="_blank" rel="noopener noreferrer">https://www.usenix.org/conference/osdi26</a></td><td>2025-12-11T22:59:00Z</td><td>The Westin Seattle, Seattle, WA, USA</td></tr><tr><td>IEEE International Conference on Pervasive Computing and Communications</td><td>PERCOM</td><td>2025</td><td><a href="https://percom.org/" target="_blank" rel="noopener noreferrer">https://percom.org/</a></td><td>2025-10-03T23:59:00-12:00</td><td>Pisa, Italy</td></tr><tr><td>ACM Symposium on Principles of Distributed Computing</td><td>PODC</td><td>2025</td><td><a href="https://www.podc.org/podc2025" target="_blank" rel="noopener noreferrer">https://www.podc.org/podc2025</a></td><td>2025-02-08T23:59:00-12:00</td><td>Santa María Huatulco, Mexico</td></tr><tr><td>Real Time Systems Symposium</td><td>RTSS</td><td>2025</td><td><a href="https://2025.rtss.org/" target="_blank" rel="noopener noreferrer">https://2025.rtss.org/</a></td><td>2025-05-22T23:59:00-12:00</td><td>Boston, MA, USA</td></tr><tr><td>ACM Conference on Embedded Networked Sensor Systems</td><td>SENSYS</td><td>2025</td><td><a href="https://sensys.acm.org/2026/index.html" target="_blank" rel="noopener noreferrer">https://sensys.acm.org/2026/index.html</a></td><td>2025-11-13T23:59:00-12:00</td><td>Saint-Malo, France</td></tr><tr><td>ACM Conference on Applications, Technologies, Architectures, and Protocols for Computer Communication</td><td>SIGCOMM</td><td>2025</td><td><a href="https://conferences.sigcomm.org/sigcomm/2025/" target="_blank" rel="noopener noreferrer">https://conferences.sigcomm.org/sigcomm/2025/</a></td><td>2025-01-31T23:59:00Z</td><td>Coimbra, Portugal</td></tr><tr><td>ACM SIGOPS Symposium on Operating Systems Principles</td><td>SOSP</td><td>2025</td><td><a href="https://sigops.org/s/conferences/sosp/2026/" target="_blank" rel="noopener noreferrer">https://sigops.org/s/conferences/sosp/2026/</a></td><td>2026-04-01T23:59-12:00</td><td>Clarion Congress Hotel Prague, Prague, Czechia</td></tr><tr><td>International World Wide Web Conference</td><td>WWW</td><td>2025</td><td><a href="https://www2026.thewebconf.org" target="_blank" rel="noopener noreferrer">https://www2026.thewebconf.org</a></td><td>2025-10-07T23:59:00-12:00</td><td>Dubai, UAE</td></tr><tr><td>IEEE/IFIP International Conference on Dependable Systems and Networks</td><td>DSN</td><td>2025</td><td><a href="https://dsn2026.github.io/" target="_blank" rel="noopener noreferrer">https://dsn2026.github.io/</a></td><td>2025-12-04T23:59:00-12:00</td><td>Charlotte, USA</td></tr><tr><td>ACM SIGMOBILE International Conference on Mobile Systems, Applications and Services</td><td>Mobisys</td><td>2025</td><td><a href="https://www.sigmobile.org/mobisys/2026/" target="_blank" rel="noopener noreferrer">https://www.sigmobile.org/mobisys/2026/</a></td><td>2025-12-05T23:59:00-12:00</td><td>Cambridge, UK</td></tr><tr><td>IEEE International Conference on Web Services</td><td>ICWS</td><td>2025</td><td><a href="https://services.conferences.computer.org/2025/icws-2025/" target="_blank" rel="noopener noreferrer">https://services.conferences.computer.org/2025/icws-2025/</a></td><td>2025-03-10T23:00:00-12:00</td><td>Helsinki, Finland</td></tr><tr><td>International Conference on Concurrency Theory</td><td>CONCUR</td><td>2025</td><td><a href="https://conferences.au.dk/confest2025/concur/" target="_blank" rel="noopener noreferrer">https://conferences.au.dk/confest2025/concur/</a></td><td>2025-04-09T23:59:00-12:00</td><td>Aarhus, Denmark</td></tr><tr><td>ACM/IFIP/USENIX International Middleware Conference</td><td>Middleware</td><td>2025</td><td><a href="https://middleware-conf.github.io/2025/" target="_blank" rel="noopener noreferrer">https://middleware-conf.github.io/2025/</a></td><td>2025-06-06T23:59:00-12:00</td><td>Nashville, TN, USA</td></tr><tr><td>ACM International Conference on Emerging Networking Experiments and Technologies</td><td>CoNEXT</td><td>2025</td><td><a href="https://conferences.sigcomm.org/co-next/2025/#!/home" target="_blank" rel="noopener noreferrer">https://conferences.sigcomm.org/co-next/2025/#!/home</a></td><td></td><td>Hong Kong</td></tr><tr><td>International Symposium on Distributed Computing (was WDAG)</td><td>DISC</td><td>2025</td><td><a href="https://www.disc-conference.org/wp/disc2025/" target="_blank" rel="noopener noreferrer">https://www.disc-conference.org/wp/disc2025/</a></td><td>2025-05-23T23:59:00-12:00</td><td>Berlin, Germany</td></tr><tr><td>Eurosys Conference</td><td>EuroSys</td><td>2025</td><td><a href="https://2026.eurosys.org/" target="_blank" rel="noopener noreferrer">https://2026.eurosys.org/</a></td><td>2025-09-25T23:59-12:00</td><td>Edinburgh, UK</td></tr><tr><td>USENIX Workshop on Hot Topics in Operating Systems</td><td>HotOS</td><td>2025</td><td><a href="https://sigops.org/s/conferences/hotos/2025/index.html" target="_blank" rel="noopener noreferrer">https://sigops.org/s/conferences/hotos/2025/index.html</a></td><td>2025-01-15T23:59-12:00</td><td>Banff, Alberta, Canada</td></tr><tr><td>ACM International Symposium on High Performance Distributed Computing</td><td>HPDC</td><td>2025</td><td><a href="https://hpdc.sci.utah.edu/2025/" target="_blank" rel="noopener noreferrer">https://hpdc.sci.utah.edu/2025/</a></td><td>2025-02-06T23:59:00-12:00</td><td>Notre Dame, IN, USA</td></tr><tr><td>IEEE/ACM International Conference on Computer-Aided Design</td><td>ICCAD</td><td>2025</td><td><a href="https://2025.iccad.com/" target="_blank" rel="noopener noreferrer">https://2025.iccad.com/</a></td><td>2025-04-21T23:59:00-12:00</td><td>Munich, Germany</td></tr><tr><td>International Conference on Distributed Computing Systems</td><td>ICDCS</td><td>2025</td><td><a href="https://icdcs2026.icdcs.org/" target="_blank" rel="noopener noreferrer">https://icdcs2026.icdcs.org/</a></td><td>2025-12-12T23:59:00-12:00</td><td>South Korea</td></tr><tr><td>ACM International Conference on Supercomputing</td><td>ICS</td><td>2025</td><td><a href="https://hpcrl.github.io/ICS2025-webpage/" target="_blank" rel="noopener noreferrer">https://hpcrl.github.io/ICS2025-webpage/</a></td><td>2025-02-27T23:59:00-12:00</td><td>Salt Lake City, Utah, USA</td></tr><tr><td>International Conference on Service Oriented Computing</td><td>ICSOC</td><td>2025</td><td><a href="https://icsoc2025.hit.edu.cn/" target="_blank" rel="noopener noreferrer">https://icsoc2025.hit.edu.cn/</a></td><td>2025-07-21T23:59:00-12:00</td><td>Shenzhen, China</td></tr><tr><td>Internet Measurement Conference</td><td>IMC</td><td>2025</td><td><a href="https://conferences.sigcomm.org/imc/2025/" target="_blank" rel="noopener noreferrer">https://conferences.sigcomm.org/imc/2025/</a></td><td>2025-05-15T23:59:00-12:00</td><td>Madison, Wisconsin, USA</td></tr><tr><td>IEEE International Parallel and Distributed Processing Symposium (was IPPS and SPDP)</td><td>IPDPS</td><td>2025</td><td><a href="https://www.ipdps.org/" target="_blank" rel="noopener noreferrer">https://www.ipdps.org/</a></td><td>2025-10-09T23:59:00-12:00</td><td>New Orleans, USA</td></tr><tr><td>ACM Symposium on Mobile Ad Hoc Networking and Computing</td><td>MOBIHOC</td><td>2025</td><td><a href="https://www.sigmobile.org/mobihoc/2025/" target="_blank" rel="noopener noreferrer">https://www.sigmobile.org/mobihoc/2025/</a></td><td>2025-04-06T23:59:00-04:00</td><td>Houston, USA</td></tr><tr><td>ACM/IEEE International Conference on Modelling, Analysis and Simulation of Wireless and Mobile Systems</td><td>MSWIM</td><td>2025</td><td><a href="https://mswimconf.com/2025/" target="_blank" rel="noopener noreferrer">https://mswimconf.com/2025/</a></td><td>2025-07-12T23:59:00-12:00</td><td>Barcelona, Spain</td></tr><tr><td>IEEE Real-Time and Embedded Technology and Applications Symposium</td><td>RTAS</td><td>2025</td><td><a href="https://2026.rtas.org/" target="_blank" rel="noopener noreferrer">https://2026.rtas.org/</a></td><td>2025-11-13T23:59:00-12:00</td><td>Saint Malo, France</td></tr><tr><td>International Conference for High Performance Computing, Networking, Storage and Analysis (was Supercomputing Conference)</td><td>SC</td><td>2025</td><td><a href="https://sc25.supercomputing.org/" target="_blank" rel="noopener noreferrer">https://sc25.supercomputing.org/</a></td><td>2025-04-14T23:59:00-12:00</td><td>St. Louis, MO, USA</td></tr><tr><td>Usenix Annual Technical Conference</td><td>USENIX</td><td>2025</td><td><a href="https://www.usenix.org/conference/atc25" target="_blank" rel="noopener noreferrer">https://www.usenix.org/conference/atc25</a></td><td>2025-01-14T23:59:00Z</td><td>Boston, MA, USA</td></tr><tr><td>International Conference on Parallel Processing</td><td>ICPP</td><td>2025</td><td><a href="https://icpp2025.sdsc.edu/" target="_blank" rel="noopener noreferrer">https://icpp2025.sdsc.edu/</a></td><td>2025-05-01T23:59:00-12:00</td><td>San Diego, CA, USA</td></tr><tr><td>IEEE International Conference on Cloud Computing</td><td>Cloud</td><td>2025</td><td><a href="https://services.conferences.computer.org/2025/cloud/" target="_blank" rel="noopener noreferrer">https://services.conferences.computer.org/2025/cloud/</a></td><td>2025-03-10T23:00-12:00</td><td>Helsinki, Finland</td></tr><tr><td>IEEE International Conference on e-Science and Grid Computing</td><td>e-Science</td><td>2025</td><td><a href="https://www.escience-conference.org/2025/" target="_blank" rel="noopener noreferrer">https://www.escience-conference.org/2025/</a></td><td>2025-05-27T23:59:00-12:00</td><td>Chicago, USA</td></tr><tr><td>International European Conference on Parallel and Distributed Computing (was International Conference on Parallel Processing)</td><td>Europar</td><td>2025</td><td><a href="https://2025.euro-par.org/" target="_blank" rel="noopener noreferrer">https://2025.euro-par.org/</a></td><td>2025-03-17T23:59:00-12:00</td><td>Dresden, Germany</td></tr><tr><td>International Conference on Parallel and Distributed Systems</td><td>ICPADS</td><td>2025</td><td><a href="https://ieee-icpads.org.cn/" target="_blank" rel="noopener noreferrer">https://ieee-icpads.org.cn/</a></td><td>2025-08-15T23:59:00-12:00</td><td>Hefei, China</td></tr><tr><td>Symposium Model Analysis and Simulation of Computer and Telecommunications Systems</td><td>MASCOTS</td><td>2025</td><td><a href="https://mascots25.iitis.pl/" target="_blank" rel="noopener noreferrer">https://mascots25.iitis.pl/</a></td><td>2025-06-01T23:59:00-12:00</td><td>Paris, France</td></tr><tr><td>IEEE Congress on Services</td><td>SERVICES</td><td>2025</td><td><a href="https://services.conferences.computer.org/2025/" target="_blank" rel="noopener noreferrer">https://services.conferences.computer.org/2025/</a></td><td>2025-03-10T23:00:00-12:00</td><td>University of Helsinki, Helsinki, Finland</td></tr><tr><td>IEEE International Conference on Cluster Computing</td><td>Cluster</td><td>2025</td><td><a href="https://clustercomp.org/2025/" target="_blank" rel="noopener noreferrer">https://clustercomp.org/2025/</a></td><td>2025-05-06T23:59:00-12:00</td><td>Edinburgh, United Kingdom</td></tr><tr><td>International Conference on Algorithms and Architectures for Parallel Processing</td><td>ICA3PP</td><td>2025</td><td><a href="https://www.ieee-hpcc.org/2025/ica3pp/" target="_blank" rel="noopener noreferrer">https://www.ieee-hpcc.org/2025/ica3pp/</a></td><td></td><td>Zhengzhou, Henan, China</td></tr><tr><td>Utility and Cloud Computing</td><td>UCC</td><td>2025</td><td><a href="https://ucc2025.gitlabpages.inria.fr/web/" target="_blank" rel="noopener noreferrer">https://ucc2025.gitlabpages.inria.fr/web/</a></td><td>2025-09-19T23:59:00-12:00</td><td>Nantes, France</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="meta">
+        <span>Generated by System-Conference-Deadlines</span>
+        <a class="btn" href="https://github.com/paprikaw/System-Conference-Deadlines" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </div>
+  <script>
+  (function() {
+    // Theme handling
+    const themeBtn = document.getElementById('toggleTheme');
+    function applyTheme(t) {
+      document.documentElement.setAttribute('data-theme', t);
+      try { localStorage.setItem('theme', t); } catch(_e) {}
+      if (themeBtn) themeBtn.textContent = t === 'dark' ? 'Switch to Light' : 'Switch to Dark';
+    }
+    try {
+      const saved = localStorage.getItem('theme');
+      const sysDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      applyTheme(saved || (sysDark ? 'dark' : 'light'));
+    } catch(_e) { applyTheme('dark'); }
+    if (themeBtn) themeBtn.addEventListener('click', () => {
+      const curr = document.documentElement.getAttribute('data-theme') || 'dark';
+      applyTheme(curr === 'dark' ? 'light' : 'dark');
+    });
+
+    function toLowerKeys(arr) { return arr.map(x => (x||'').toString().trim().toLowerCase()); }
+    const thead = document.querySelector('thead');
+    const tbody = document.querySelector('tbody');
+    if (!thead || !tbody) return;
+    const headers = toLowerKeys(Array.from(thead.querySelectorAll('th')).map(th => th.textContent));
+    const nameIdx = (() => {
+      const i1 = headers.indexOf('name');
+      const i2 = headers.indexOf('title');
+      return i1 !== -1 ? i1 : i2;})();
+    const deadlineIdx = (function() { const i1 = headers.indexOf('deadline'); const i2 = headers.indexOf('date'); return i1 !== -1 ? i1 : i2; })();
+    const notifIdx = headers.indexOf('notification_date');
+
+    function formatDate(d) {
+      try {
+        const parts = new Intl.DateTimeFormat('en-CA', {
+          year: 'numeric', month: '2-digit', day: '2-digit'
+        }).formatToParts(d);
+        const get = t => (parts.find(p => p.type === t) || {value: ''}).value;
+        const yyyy = get('year');
+        const mm = get('month');
+        const dd = get('day');
+        return `${yyyy}-${mm}-${dd}`;
+      } catch (_) {
+        return d.toISOString().slice(0,10);
+      }
+    }
+
+    function parseDateFromCell(td) {
+      if (!td) return null;
+      const raw = (td.textContent || '').trim();
+      if (!raw) return null;
+      const d = new Date(raw);
+      if (isNaN(d.getTime())) return null;
+      td.dataset.raw = raw;
+      td.textContent = formatDate(d);
+      return d;
+    }
+
+    // Preprocess: compute sortable timestamps and future flags without changing display
+    Array.from(tbody.querySelectorAll('tr')).forEach(tr => {
+      const tds = Array.from(tr.querySelectorAll('td'));
+      if (deadlineIdx !== -1 && tds[deadlineIdx]) {
+        const d = parseDateFromCell(tds[deadlineIdx]);
+        if (d) {
+          tr.dataset.deadlineMs = String(d.getTime());
+          tr.dataset.isFuture = d.getTime() >= Date.now() ? '1' : '0';
+        }
+      }
+      if (notifIdx !== -1 && tds[notifIdx]) {
+        parseDateFromCell(tds[notifIdx]);
+      }
+    });
+
+    function sortByName() {
+      if (nameIdx === -1) return;
+      const rows = Array.from(tbody.querySelectorAll('tr'));
+      rows.sort((a,b) => {
+        const ta = (a.children[nameIdx]?.textContent || '').trim().toLowerCase();
+        const tb = (b.children[nameIdx]?.textContent || '').trim().toLowerCase();
+        return ta.localeCompare(tb);
+      });
+      rows.forEach(r => tbody.appendChild(r));
+    }
+
+    function sortByDeadline() {
+      const rows = Array.from(tbody.querySelectorAll('tr'));
+      const isValid = r => r.dataset.deadlineMs && !isNaN(Number(r.dataset.deadlineMs));
+      const future = rows.filter(r => isValid(r) && r.dataset.isFuture === '1').sort((a,b) => Number(a.dataset.deadlineMs) - Number(b.dataset.deadlineMs));
+      const past = rows.filter(r => isValid(r) && r.dataset.isFuture !== '1').sort((a,b) => Number(a.dataset.deadlineMs) - Number(b.dataset.deadlineMs));
+      const none = rows.filter(r => !isValid(r));
+      [...future, ...past, ...none].forEach(r => tbody.appendChild(r));
+    }
+
+    const btnName = document.getElementById('sortName');
+    const btnDeadline = document.getElementById('sortDeadline');
+    if (btnName) btnName.addEventListener('click', sortByName);
+    if (btnDeadline) btnDeadline.addEventListener('click', sortByDeadline);
+  })();
+  </script>
+</body>
+</html>
