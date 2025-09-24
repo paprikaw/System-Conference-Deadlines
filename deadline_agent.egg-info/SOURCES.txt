@@ -1,0 +1,10 @@
+README.md
+agent.py
+cli.py
+pyproject.toml
+deadline_agent.egg-info/PKG-INFO
+deadline_agent.egg-info/SOURCES.txt
+deadline_agent.egg-info/dependency_links.txt
+deadline_agent.egg-info/entry_points.txt
+deadline_agent.egg-info/requires.txt
+deadline_agent.egg-info/top_level.txt
